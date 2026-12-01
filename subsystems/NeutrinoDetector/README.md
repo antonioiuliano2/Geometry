@@ -15,7 +15,7 @@ the beam (upstream -> downstream):
   tungsten absorber plate followed by an X and a Y silicon tracking plane
   (0.3 mm), on a 400 x 400 mm plate at 11.3 mm pitch.
   3 timing layers (18 mm each: a 10 mm silicon station and 8 mm of air) are inserted
-  after layers L39, L79 and L119.
+  after layers L19, L39 and L59.
   The total depth of the target is 1410 mm.
 - **MGC** - a medium-granularity calorimeter: 10 layers at 20 mm pitch on a 500 x 500 mm plate,
   each a tungsten absorber plate (19.25 mm) followed by a silicon tracking plane (0.65 mm).
@@ -60,9 +60,9 @@ placement, `hcal/S{s}_L{l}/FibreX`, one level up the touchable history.
 /SHiP/neutrino_detector (Air, stepped union of 4 boxes, 602.5 x 602.5 x 5050 mm bounding box)
  |- veto/P{0..2}_B{0..6}                21 PVT bars (3 planes x 7)
  |- target/
-       |- L{0..119}/{W,Si_X,Si_Y}      120 W + 120 Si-X + 120 Si-Y
-       |- L{39,79,119}/Timing_Si       3 timing stations
- |- mgc/L{0..9}/{W,Si_Station}          10 W + 10 Si-Station
+       |- L{0..60}/{W,Si_X,Si_Y}      60 W + 60 Si-X + 60 Si-Y
+       |- L{19,39,59}/Timing_Si       3 timing stations
+ |- mgc/L{0..4}/{W,Si_Station}          5 W + 5 Si-Station
  |- hcal/S{0..2}_L{0..13}/
        |- Fe                            iron absorber
        |- FibreX, FibreY (air envelopes)

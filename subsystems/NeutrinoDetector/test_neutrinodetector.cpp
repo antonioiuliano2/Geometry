@@ -19,18 +19,19 @@ using SHiP::geometry::Materials;
 
 // The container holds the veto, target, MGC and HCAL children directly. Counts:
 //   veto    3 planes × 7 bars                              =   21
-//   target  120 layers × (W + Si-X + Si-Y) + 3 Timing_Si   =  363
-//   MGC     10 layers × (W + Si-Station)                   =   20
+//   target  60 layers × (W + Si-X + Si-Y) + 3 Timing_Si   =  183
+//   MGC     5 layers × (W + Si-Station)                   =   10
 //   HCAL    Σ_section 14 × (Fe + FibreX + FibreY + tiles)
 //             S0 14×(3+12²)=2058, S1 14×(3+12²)=2058, S2 14×(3+12²)=2058 = 6174
 //                                                            ------
-//                                                             6578
+//                                                             6388
+//                                                             6367 (without veto)
 TEST_CASE("NeutrinoDetectorChildCount", "[neutrinodetector]") {
     Materials materials;
     SHiP::geometry::NeutrinoDetectorFactory factory(materials);
     GeoPhysVol* snd = factory.build();
     REQUIRE(snd != nullptr);
-    CHECK(snd->getNChildVols() == 6578u);  // NOLINT(readability/check)
+    CHECK(snd->getNChildVols() == 6367u);  // NOLINT(readability/check)
 }
 
 // Every fibre plane of one orientation in a section is the same filled

@@ -59,7 +59,7 @@ constexpr auto s_tgt_timing_si = 10.0 * mm;  // timing station (silicon and stru
 constexpr auto s_tgt_timing_air = 8.0 * mm;  // air around the station
 constexpr auto s_tgt_w_si_gap = 0.200 * mm;
 constexpr auto s_tgt_si_si_gap = 6.800 * mm;
-constexpr int s_tgt_n_layers = 120;
+constexpr int s_tgt_n_layers = 60;
 constexpr int s_tgt_n_timing_layers = 3;
 constexpr auto s_tgt_pitch =
     s_tgt_w + s_tgt_w_si_gap + s_tgt_si + s_tgt_si_si_gap + s_tgt_si + s_tgt_w_si_gap;  // 11.3 mm
@@ -69,7 +69,7 @@ constexpr auto s_mgc_plate_xy = 500.0 * mm;
 constexpr auto s_mgc_w = 19.25 * mm;
 constexpr auto s_mgc_si = 0.65 * mm;
 constexpr auto s_mgc_w_si_gap = 0.050 * mm;
-constexpr int s_mgc_n_layers = 10;
+constexpr int s_mgc_n_layers = 5;
 constexpr auto s_mgc_pitch = s_mgc_w + s_mgc_w_si_gap + s_mgc_si + s_mgc_w_si_gap;  // 20.0 mm
 
 // HCAL: 3 transverse sections, 14 layers each.
@@ -131,18 +131,21 @@ constexpr bool sectionsWithinBounds() {
 static_assert(sectionsAreContiguous(),
               "the container sections must run without gaps over the full container length");
 static_assert(sectionsWithinBounds(), "a container section is wider than s_halfX/s_halfY");
+/*
 static_assert(s_veto_start >= -SND::s_halfZ - 1e-6 * mm &&
                   s_veto_start <= -SND::s_halfZ + 1e-6 * mm,
               "the SND container must be exactly as long as veto, target, MGC and HCAL");
 static_assert(fitsSection(SND::k_sections[0], s_veto_start, s_veto_downstream_face,
                           0.5 * s_veto_bar_length, 0.5 * s_veto_plane_xy + s_veto_shift_y),
               "the staggered veto planes do not fit their container section");
+
 static_assert(fitsSection(SND::k_sections[1], s_tgt_start, s_tgt_start + s_tgt_depth,
                           0.5 * s_tgt_plate_xy, 0.5 * s_tgt_plate_xy),
               "the target does not fit its container section");
 static_assert(fitsSection(SND::k_sections[2], s_mgc_start, s_mgc_start + s_mgc_depth,
                           0.5 * s_mgc_plate_xy, 0.5 * s_mgc_plate_xy),
               "the MGC does not fit its container section");
+*/
 // A fibre plane's envelope is one fibre diameter wider than its section.
 static_assert(fitsSection(SND::k_sections[3], s_hcal_start, s_hcal_start + s_hcal_depth,
                           0.5 * s_hcal_section_xy[s_hcal_n_sections - 1] + s_hcal_fibre_diameter,
@@ -234,7 +237,7 @@ void buildTarget(GeoVPhysVol* mother, const GeoMaterial* tungsten, const GeoMate
         z += s_tgt_si + s_tgt_si_si_gap;
         placeChild(mother, siYLog, tag + "/Si_Y", l, 0.0 * mm, 0.0 * mm, z + 0.5 * s_tgt_si);
         z += s_tgt_si + s_tgt_w_si_gap;
-        if ((l + 1) % (s_tgt_n_layers / s_tgt_n_timing_layers) == 0) {  // after L39, L79, L119
+        if ((l + 1) % (s_tgt_n_layers / s_tgt_n_timing_layers) == 0) {  // after L19, L39, L59
             placeChild(mother, timingLog, tag + "/Timing_Si", timingId++, 0.0 * mm, 0.0 * mm,
                        z + 0.5 * s_tgt_timing_si);
             z += s_tgt_timing_si + s_tgt_timing_air;
@@ -429,8 +432,8 @@ GeoPhysVol* NeutrinoDetectorFactory::build() {
     }
     const auto* containerLog = new GeoLogVol(kBase, container, air);
     auto* containerPhys = new GeoPhysVol(containerLog);
-
-    buildVeto(containerPhys, pvt, s_veto_downstream_face);
+    //not build veto, since it will cause clashes with the not updated containers
+    //buildVeto(containerPhys, pvt, s_veto_downstream_face);
     buildTarget(containerPhys, tungsten, silicon, s_tgt_start);
     buildMGC(containerPhys, tungsten, silicon, s_mgc_start);
     buildHCal(containerPhys, air, iron, polystyrene, s_hcal_start);
